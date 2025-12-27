@@ -1,0 +1,96 @@
+server:
+  port: 8000
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://discovery-service:8761/eureka/
+    # 서비스 목록을 설정한 시칸마다 캐싱 (디폴트 30초)
+    registry-fetch-interval-seconds: 5
+    # 캐싱 시 변경된 부분만 업데이트할 지 여부 -> false로 설정 시 대역폭 낭비
+    disable-delta: true
+
+spring:
+  application:
+    name: gateway-service
+  config:
+    import: "optional:properties/gateway-env-local.properties"
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - ${ONPREMISE_ORIGIN_NGINX}
+              - ${ONPREMISE_ORIGIN}
+              - ${LOCAL_ORIGIN}
+              - ${LOCAL_ORIGIN_NGINX}
+              - ${EC2_ORIGIN}
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+              - Path=/user-service/**
+          filters:
+            - RemoveRequestHeader=Cookie
+            - RewritePath=/user-service/(?<segment>.*), /$\{segment}
+
+        - id: article-service
+          uri: lb://article-service
+          predicates:
+            - Path=/article-service/**
+          filters:
+            - RemoveRequestHeader=Cookie
+            - RewritePath=/article-service/(?<segment>.*), /$\{segment}
+
+        - id: file-service
+          uri: lb://file-service
+          predicates:
+            - Path=/file-service/**
+          filters:
+            - RemoveRequestHeader=Cookie
+            - RewritePath=/file-service/(?<segment>.*), /$\{segment}
+
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+              - Path=/notification-service/**
+          filters:
+              - RemoveRequestHeader=Cookie
+              - RewritePath=/notification-service/(?<segment>.*), /$\{segment}
+jwt:
+  secret-key: ${SECRET_KEY}
+
+url:
+  local: http://localhost
+  localport: http://localhost:3000
+  server: http://220.78.121.228
+  serverport: http://220.78.121.228:3000
+
+logging:
+  level:
+    org:
+      springframework:
+        web:
+          cors:
+            reactive:
+              DefaultCorsProcessor=debug:
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh, health, beans
+
+
