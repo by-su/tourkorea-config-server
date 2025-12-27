@@ -1,0 +1,79 @@
+feign-url:
+  article-service: ${ARTICLE_URL}
+
+client.url: ${CLIENT_URL}
+
+base-package:
+  jpa: "info.tourkorea.userservice"
+  openfeign: "info.tourkorea.userservice.infrastructure"
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: ${DATABASE_HOST}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+    database: mysql
+  config:
+    import: "optional:properties/user-env-local.properties"
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_URL}
+      registry-fetch-interval-seconds: 5
+      disable-delta: true
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        type: trace
+
+google:
+  client-id: ${GOOGLE_CLIENT_ID}
+  client-secret: ${GOOGLE_CLIENT_SECRET}
+  scope:
+    - email
+    - profile
+
+facebook:
+  client-id: ${FACEBOOK_CLIENT_ID}
+  client-secret: ${FACEBOOK_CLIENT_SECRET}
+
+server:
+  port: 11000
+
+jwt:
+  secret-key: ${JWT_KEY:asdkjkgjwgiowjgiodwjgiwjgiowwekglmkslcvmlwk2er2r1rt4rhtn99n39n3n3ndfdw}
+  accessToken-expired-time-ms: ${JWT_EXPIRE_TIME:3600}
+
+# property:
+#   path: classpath:properties/user-env-local.properties
+
+token:
+  expiration_time: 864000
+  secret: user_token
+
+gateway:
+  ip: 127.0.0.1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh, health, beans
