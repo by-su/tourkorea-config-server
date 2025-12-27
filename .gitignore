@@ -1,0 +1,43 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Build
+**/target/
+**/build/
+**/out/
+*.class
+
+# Logs
+*.log
+logs/
+
+# Properties files (contains sensitive data like passwords, API keys)
+**/*.properties
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Sensitive data
+**/application-local.properties
+**/application-local.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Compiled
+*.jar
+*.war
+*.ear
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
