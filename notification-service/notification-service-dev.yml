@@ -1,0 +1,47 @@
+server:
+  port: 13000
+
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: jdbc:mysql://notification-mysql:3306/${DATABASE_HOST}?characterEncoding=UTF-8
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database: mysql
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_batch_fetch_size: 100
+        format_sql: true
+  config:
+    import: "optional:properties/notification-env-dev.properties"
+    
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_URL}
+      disable-delta: true
+
+jwt:
+  secret-key: ${JWT_KEY:asdkjkgjwgiowjgiodwjgiwjgiowwekglmkslcvmlwk2er2r1rt4rhtn99n39n3n3ndfdw}
+  accessToken-expired-time-ms: ${JWT_EXPIRE_TIME:3600}
+
+rrn-secret-key: ${RRN_SECRET_KEY}
+
+base-package:
+  jpa: "info.tourkorea.notificationservice"
+  openfeign: "info.tourkorea.notificationservice.infrastructure"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh, health, beans
